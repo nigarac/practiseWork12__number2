@@ -1,8 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using Microsoft.Win32;
 
 namespace book_Sizov
 {
@@ -98,5 +102,39 @@ namespace book_Sizov
             CreateUI(FindBook);
         }
 
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            StringBuilder sb = new StringBuilder();
+            foreach (var element in parent.Children.OfType<Elements.Elements>())
+            {
+
+                var book = element.CurrentBook;
+                string genres = string.Join(", ", book.Genres.Select(g => g.Name));
+
+                // Подставьте сюда реальные поля из класса Book:
+                sb.AppendLine($"Название: {book.Name} | Год: {book.Year} | Жанр: {genres}");
+            }
+            string allText = sb.ToString();
+            var dialog = new SaveFileDialog
+            {
+                Title = "Сохранить файл",
+                Filter = "Текстовые файлы (*.txt)|*.txt|Все файлы (*.*)|*.*",
+                DefaultExt = ".txt",
+                FileName = "data.txt"
+            };
+
+            if (dialog.ShowDialog() == true)
+            {
+                try
+                {
+                    File.WriteAllText(dialog.FileName, allText, Encoding.UTF8);
+                    MessageBox.Show("Файл сохранён.", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+                catch (IOException ex)
+                {
+                    MessageBox.Show($"Ошибка записи: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
     }
 }
