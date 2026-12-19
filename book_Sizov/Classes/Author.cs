@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace Book_Сизов.Classes
+namespace book_Sizov.Classes
 {
     public class Author
     {

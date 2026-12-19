@@ -2,7 +2,7 @@
 using System.Linq;
 using book_Sizov.Classes;
 
-namespace Book_Сизов.Classes
+namespace book_Sizov.Classes
 {
     public class Book
     {

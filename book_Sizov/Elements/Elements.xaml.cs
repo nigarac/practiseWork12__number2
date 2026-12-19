@@ -1,17 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+﻿using System.Windows.Controls;
 
 namespace book_Sizov.Elements
 {
@@ -20,9 +7,12 @@ namespace book_Sizov.Elements
     /// </summary>
     public partial class Elements : UserControl
     {
-        public Elements()
+        public Elements(Classes.Book book)
         {
             InitializeComponent();
+            tbName.Text = $"Наименование: {book.Name} ({book.Year} г.)";
+            tbGenre.Text = $"Жанр: {book.ToGenres()}";
+            tbAuthor.Text = $"Автор: {book.ToAuthors()}";
         }
     }
 }
